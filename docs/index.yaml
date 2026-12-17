@@ -802,6 +802,79 @@ entries:
   - annotations:
       artifacthub.io/changes: |
         - kind: added
+          description: Restic `RESTIC_FEATURES` in the repository secret is passed to
+                       the mover, to set restic feature flags
+        - kind: changed
+          description: Rclone updated to v1.76.1
+        - kind: changed
+          description: Restic updated to v0.20.0
+        - kind: changed
+          description: The Syncthing mover no longer imports the syncthing Go library and
+                       communicates with the Syncthing daemon solely via its REST API. This
+                       removes ~25 transitive dependencies from the module graph and ensures
+                       the mover's configuration updates no longer reset unmanaged Syncthing
+                       settings to their defaults
+        - kind: fixed
+          description: VolumePopulator requeues while waiting on external state so a
+                       missed watch event cannot leave the target PVC pending
+                       indefinitely
+        - kind: fixed
+          description: Helm chart ServiceMonitor sends the Prometheus service
+                       account token, so metrics scraping no longer fails with
+                       401 Unauthorized
+        - kind: fixed
+          description: Mover Jobs are no longer replaced or treated as complete while
+                       their Pods are still active or terminating, preventing
+                       overlapping mover runs and locked restic repositories
+      artifacthub.io/crds: |
+        - kind: ReplicationDestination
+          version: v1alpha1
+          name: replicationdestination.volsync.backube
+          displayName: Replication destination
+          description: Defines the destination of a replicated volume
+        - kind: ReplicationSource
+          version: v1alpha1
+          name: replicationsource.volsync.backube
+          displayName: Replication source
+          description: Defines the source of a replicated volume
+      artifacthub.io/license: AGPL-3.0-or-later
+      artifacthub.io/operator: "true"
+      artifacthub.io/operatorCapabilities: Basic Install
+      artifacthub.io/signKey: |
+        fingerprint: 03204975C9A4FDFAB47BA9BBD654F47935F3ABD1
+        url: https://keys.openpgp.org/vks/v1/by-fingerprint/03204975C9A4FDFAB47BA9BBD654F47935F3ABD1
+    apiVersion: v2
+    appVersion: 0.18.0-rc.1
+    created: "2026-12-17T23:03:37.621506269+01:00"
+    description: Asynchronous data replication for Kubernetes
+    digest: 7c86bf54732f401e246b3a6edeae0d6295bd4bd37e95f1503b34433c9fd6e67d
+    home: https://volsync.readthedocs.io/
+    icon: https://raw.githubusercontent.com/backube/volsync/main/docs/media/volsync.svg?sanitize=true
+    keywords:
+    - backup
+    - csi
+    - data
+    - disaster recovery
+    - replication
+    - storage
+    kubeVersion: ^1.20.0-0
+    maintainers:
+    - email: jstrunk@redhat.com
+      name: John Strunk
+      url: https://github.com/JohnStrunk
+    - email: tflower@redhat.com
+      name: Tesshu Flower
+      url: https://github.com/tesshuflower
+    name: volsync
+    sources:
+    - https://github.com/backube/volsync
+    type: application
+    urls:
+    - https://backube.github.io/helm-charts/volsync-0.18.0-rc.1.tgz
+    version: 0.18.0-rc.1
+  - annotations:
+      artifacthub.io/changes: |
+        - kind: added
           description: Chart now allows to set `priorityClassName` for the operator pod
         - kind: added
           description: Add MoverTolerations to MoverConfig
@@ -2436,4 +2509,4 @@ entries:
     urls:
     - https://backube.github.io/helm-charts/volsync-0.3.0.tgz
     version: 0.3.0
-generated: "2026-10-21T11:04:54.34158-04:00"
+generated: "2026-12-17T23:03:37.617005008+01:00"
